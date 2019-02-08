@@ -1,5 +1,3 @@
-# JavaScript（ジャバスクリプト）簡易マニュアル
-
 ## コメント
 
 ```javascript
