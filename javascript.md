@@ -1,4 +1,4 @@
-# JavaScript（ジャバスクリプト）簡易マニュアル
+# JavaScript 文法
 
 ## コメント
 
@@ -40,16 +40,29 @@ x = a * A ; // x は 6
 x = x + 1 ; // x は 7
 ```
 
+## 変数のスコープ（範囲）
+変数（関数名も含む）は、関数内で定義されていれば、その関数内でのみ参照が可能。
+定義されていなければ、その外側の関数を探し、定義されている関数内でのみ参照が可能。
+どこにも定義がなければグローバル変数。どこからでも参照が可能。
+
+```javascript
+a = 1;  // グローバルスコープ（定義なし）
+var a = 1; // 関数スコープ（定義された関数内で参照可能）
+let a = 1; // ブロック スコープ（ 定義された {} 内で参照可能）
+const b = 2; // 定数
+
+```
+
 ## 関数
 ```javascript
-function KANSU( Param1, Param2) {
+function KANSU(p1, p2) {
  ...
   return Modorichi; // 戻り値
  }
   又は
-var KANSU = function( Param1 ) { ... }
+var KANSU = function(p1, p2) { ... }
   又は、アロー関数
-var KANSU = ( Param1 ) => {...}
+var KANSU = (p1, p2) => {...}
 
 // 関数の例
 function sum(p1, p2) {
@@ -139,7 +152,7 @@ if (i == 10）{ // 「イフ」（もし）
 
 ## 繰り返し
 ```javascript
-for (var i=0; i++; i<10) { // 「フォー」（～の間）
+for (var i=0; i<10; i++) { // 「フォー」（～の間）
  ...
 }
 
@@ -147,5 +160,37 @@ var i=0;
 while (i < 10) { // 「ホワイル」（～する間に）
   ...
   i++;
+}
+```
+
+## 非同期処理
+
+### Promise （プロミス）
+処理の終了を知るためのオブジェクト。
+成功時（resolve）、失敗時（reject）に呼び出してもらうためのコールバック関数が定義されている。
+
+### Promise チェーン
+Promise を返す関数を、then （次の処理）、または catch（エラー処理）でつなげて書くことができる。
+```javascript
+    somefunc()
+    .then(func1)
+    .then(func2)
+    .catch(errfunc);
+```
+
+### await
+Promise を返す関数の前につけることで、時間のかかる処理の終了を待機する。
+（Promise のコールバックが呼ばれるまで、次の処理には進まず、処理を中断する）
+```javascript
+await somefunc();
+```
+
+### async
+非同期処理を行う関数宣言の前につける。async 関数内でのみ await が使える。
+async 関数は、Promise を返す（宣言不要）。
+```javascript
+async function somefunc(){
+  await func1();
+  await func2();
 }
 ```
