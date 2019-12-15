@@ -20,9 +20,9 @@ JavaScript のデータ定義文をベースとした、簡易的なデータ定
 }
 ```
 
-文字列： "..."
-オブジェクト : {key: value, ...}
-配列（array） : [ value, ]
-その他： null, true, false
+- 文字列： "..."
+- オブジェクト : {key: value, ...}
+- 配列（array） : [ value, ]
+- その他： null, true, false
 
 RFC 8259 https://www.rfc-editor.org/info/rfc8259
