@@ -21,7 +21,7 @@ JavaScript のデータ定義文をベースとした、簡易的なデータ定
 ```
 
 - 文字列： "..."
-- オブジェクト： {key: value, ...}
+- オブジェクト： {"name": value, ...}
 - 配列（array）： [ value, ...]
 - その他： null, true, false
 
