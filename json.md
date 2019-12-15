@@ -1,4 +1,4 @@
-#JSON (JavaScript Object Notation)
+# JSON (JavaScript Object Notation)
 
 JavaScript のデータ定義文をベースとした、簡易的なデータ定義言語。
 文字コードは UTF-8 固定。
